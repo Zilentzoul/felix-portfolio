@@ -1,6 +1,5 @@
 {
   "_help": "Everything on the website comes from this file. Change a value, save (Commit changes), and both sites rebuild in about a minute. Leave a value empty (\"\") to hide it. See EDITING.md.",
-
   "person": {
     "name": "Felix Freeman Asante",
     "short": "Felix Asante",
@@ -12,7 +11,6 @@
     "photo": "",
     "available": "Open to ed-tech work, school partnerships and Computing teaching roles."
   },
-
   "site": {
     "url": "https://ffasante.netlify.app",
     "mirror": "https://ffasante.pages.dev",
@@ -26,7 +24,6 @@
       "needs": "Windows 10 or 11, 64-bit. About 2 MB."
     }
   },
-
   "contact": {
     "email": "asantefelix53@gmail.com",
     "phone": "+233502586308",
@@ -43,50 +40,80 @@
     "snapchat": "",
     "telegram": ""
   },
-
   "apps": [
     {
       "id": "timemaster",
       "name": "TimeMaster",
       "tagline": "School timetables, built in minutes and on every phone.",
       "summary": "The Engine Room builds the whole week from a school's classes, subjects and teachers, and never books a teacher or class in two places at once. Teachers, pupils and parents see their own timetable on any phone, with exams, tests and lesson alerts.",
-      "points": ["Free for up to 10 classes", "Exam and test timetables", "Messages for staff and parents", "Pay by Mobile Money or card"],
+      "points": [
+        "Free for up to 10 classes",
+        "Exam and test timetables",
+        "Messages for staff and parents",
+        "Pay by Mobile Money or card"
+      ],
       "colour": "#3b4fd8",
       "icon": "assets/img/timemaster-icon.png",
-      "shots": ["assets/img/timemaster-teacher.webp", "assets/img/timemaster-engine.webp"],
+      "shots": [
+        "assets/img/timemaster-teacher.webp",
+        "assets/img/timemaster-engine.webp"
+      ],
       "video": "assets/video/timemaster.mp4",
       "open": "https://fka-tmaster.netlify.app",
       "mirror": "https://timemas.pages.dev",
       "about": "https://fka-tmaster.netlify.app/about.html",
       "plans": "https://fka-tmaster.netlify.app/plans.html",
       "version_url": "https://fka-tmaster.netlify.app/assets/version.json",
-      "extra_links": [{ "label": "Control Room (owner)", "url": "https://fka-tmaster-control.netlify.app", "launcher_only": true }]
+      "extra_links": [
+        {
+          "label": "Control Room (owner)",
+          "url": "https://fka-tmaster-control.netlify.app",
+          "launcher_only": true
+        }
+      ]
     },
     {
       "id": "voxpulse",
       "name": "VoxPulse",
       "tagline": "Online school elections, counted live and never traced.",
       "summary": "Pupils vote in the computer lab or on any phone with a one-time code. Turnout rises live on the projector, results play for the whole school when voting closes, and nobody can see who voted for whom.",
-      "points": ["Free for an election of up to 50 voters", "One secret code, one ballot", "Live turnout and results", "Works on cheap phones and weak networks"],
+      "points": [
+        "Free for an election of up to 50 voters",
+        "One secret code, one ballot",
+        "Live turnout and results",
+        "Works on cheap phones and weak networks"
+      ],
       "colour": "#0f766e",
       "icon": "assets/img/voxpulse-icon.png",
-      "shots": ["assets/img/voxpulse-home.webp", "assets/img/voxpulse-lab.webp"],
+      "shots": [
+        "assets/img/voxpulse-home.webp",
+        "assets/img/voxpulse-lab.webp"
+      ],
       "video": "assets/video/voxpulse.mp4",
       "open": "https://fka-voxpulse.netlify.app",
       "mirror": "https://fka-voxpulse.pages.dev",
       "about": "https://fka-voxpulse.netlify.app/about.html",
       "plans": "https://fka-voxpulse.netlify.app/about.html",
       "version_url": "https://fka-voxpulse.netlify.app/assets/version.json",
-      "extra_links": [{ "label": "Engine Room (owner)", "url": "https://fka-voxpulse-engine.netlify.app", "launcher_only": true }]
+      "extra_links": [
+        {
+          "label": "Engine Room (owner)",
+          "url": "https://fka-voxpulse-engine.netlify.app",
+          "launcher_only": true
+        }
+      ]
     }
   ],
-
   "work": [
     {
       "name": "FKA Quiz and Assessment Platform",
       "year": "",
       "summary": "Three linked apps for Faith Kids Academy of Excellence: Student Corner (timed quizzes, scores, progress), the Teacher Portal (gradebook, question analysis, quiz builder) and the Engine Room (school-wide results and report cards). Built on Google Apps Script and Sheets; in daily use at the school.",
-      "tags": ["Apps Script", "PWA", "Netlify"],
+      "tags": [
+        "Apps Script",
+        "PWA",
+        "Netlify"
+      ],
       "url": "",
       "note": "Private to the school"
     },
@@ -94,7 +121,12 @@
       "name": "VoxPulse",
       "year": "2026",
       "summary": "From a paper-ballot problem to a platform any school can sign up to: live results, run-offs and drawing lots for ties, receipts every voter can check, payments by Paystack, and an owner's Engine Room.",
-      "tags": ["Supabase", "Postgres", "Paystack", "Netlify + Cloudflare"],
+      "tags": [
+        "Supabase",
+        "Postgres",
+        "Paystack",
+        "Netlify + Cloudflare"
+      ],
       "url": "https://fka-voxpulse.netlify.app/about.html",
       "note": ""
     },
@@ -102,27 +134,51 @@
       "name": "TimeMaster",
       "year": "2026",
       "summary": "Started as FKA's own timetable and grew into a platform for many schools on free plans: a clash-free timetable engine, exams and tests, messages, phone alerts, hourly backups to Google Drive and a Control Room.",
-      "tags": ["Supabase Edge Functions", "Apps Script", "PWA"],
+      "tags": [
+        "Supabase Edge Functions",
+        "Apps Script",
+        "PWA"
+      ],
       "url": "https://fka-tmaster.netlify.app/about.html",
       "note": ""
     },
     {
       "name": "LoveToRead",
-      "year": "",
-      "summary": "One of my first websites: a small reading page that points pupils to free classic books.",
-      "tags": ["HTML", "CSS"],
+      "year": "2026",
+      "summary": "A free reading shelf for young readers: fifteen classic books from Anansi stories of the Gold Coast to Treasure Island, with search, age filters, a shelf that ticks off what each reader has finished, and book suggestions. Rebuilt in 2026 from my first website.",
+      "tags": [
+        "HTML and CSS",
+        "JavaScript",
+        "Netlify Forms"
+      ],
       "url": "https://lovetoread.netlify.app",
       "note": ""
     }
   ],
-
   "about": {
     "story": [
       "I have taught at Faith Kids Academy of Excellence in Taifa, Accra, since 2022: Computing and Mathematics, and Basic 5 as class teacher.",
       "I started building because of a stack of quiz papers. The tool that marked them became a platform for the whole school, and the same habit produced TimeMaster and VoxPulse: find the slow, error-prone job, build the tool, test it with the people who do the job, and keep it running.",
       "I am completing a BSc in Information Technology at the University of Ghana, Accra City Campus. Outside school I am a photographer under the name Freeman's Touch."
     ],
-    "skills": ["JavaScript", "HTML and CSS", "SQL and Postgres", "Supabase", "Google Apps Script", "Python", "PHP", "C++ and C#", "Netlify and Cloudflare Pages", "Git and GitHub", "Photography and image editing", "Sound engineering"],
-    "languages": ["English", "Twi", "French (basic)"]
+    "skills": [
+      "JavaScript",
+      "HTML and CSS",
+      "SQL and Postgres",
+      "Supabase",
+      "Google Apps Script",
+      "Python",
+      "PHP",
+      "C++ and C#",
+      "Netlify and Cloudflare Pages",
+      "Git and GitHub",
+      "Photography and image editing",
+      "Sound engineering"
+    ],
+    "languages": [
+      "English",
+      "Twi",
+      "French (basic)"
+    ]
   }
 }
