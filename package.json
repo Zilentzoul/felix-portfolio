@@ -1,0 +1,12 @@
+{
+  "name": "felix-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Felix Freeman Asante's website: apps, work, downloads and contact. Built from content/site.json.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs && node scripts/check.mjs"
+  },
+  "engines": { "node": ">=18" }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#5b6cff"/>
+      <stop offset=".55" stop-color="#3b4fd8"/>
+      <stop offset="1" stop-color="#2a37a8"/>
+    </linearGradient>
+    <radialGradient id="shine" cx=".28" cy=".18" r=".75">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".28"/>
+      <stop offset=".6" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="7"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect width="512" height="512" rx="116" fill="url(#shine)"/>
+  <rect x="6" y="6" width="500" height="500" rx="111" fill="none" stroke="#ffffff" stroke-opacity=".14" stroke-width="4"/>
+  <!-- the pulse: a vote registering -->
+  <g transform="translate(0 -22)">
+  <path d="M84 276h86l38-92 64 196 46-128 22 24h88" fill="none" stroke="#a5b4ff" stroke-opacity=".55" stroke-width="44" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+  <path d="M84 276h86l38-92 64 196 46-128 22 24h88" fill="none" stroke="#ffffff" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="428" cy="276" r="26" fill="#fde68a"/>
+  <circle cx="428" cy="276" r="26" fill="none" stroke="#ffffff" stroke-width="8"/>
+  </g>
+</svg>
