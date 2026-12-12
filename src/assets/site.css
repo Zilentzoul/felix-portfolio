@@ -45,6 +45,7 @@ p{margin:0 0 1em}
 .top nav ul{display:flex;gap:4px;list-style:none;margin:0;padding:0}
 .top nav a{display:block;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink);background:#e9eef7}
+@media (max-width:440px){.hide-xs{display:none}}
 @media (max-width:760px){.mark-name{display:none}.hide-sm{display:none!important}.top nav{margin-left:auto}.top nav a{padding:10px 9px;font-size:.95rem}}
 
 /* Buttons */

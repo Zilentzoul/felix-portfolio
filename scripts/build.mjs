@@ -62,7 +62,7 @@ ${jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replac
 <header class="top">
   <div class="wrap top-in">
     <a class="mark" href="/" aria-label="${h(P.name)}, home"><span class="mono">${h(P.initials)}</span><span class="mark-name">${h(P.name)}</span></a>
-    <nav aria-label="Main"><ul>${NAV.map(([u, l]) => `<li><a href="${u}"${current === l ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
+    <nav aria-label="Main"><ul>${NAV.map(([u, l]) => `<li${l === 'Work' || l === 'About' ? ' class="hide-xs"' : ''}><a href="${u}"${current === l ? ' aria-current="page"' : ''}>${l}</a></li>`).join('')}</ul></nav>
     ${wa ? `<a class="btn small ghost hide-sm" href="${wa}" rel="noopener">${ICON.whatsapp}<span>Message me</span></a>` : ''}
   </div>
 </header>
