@@ -23,6 +23,7 @@ const contacts = [
   C.whatsapp && { k: 'whatsapp', label: 'WhatsApp', value: C.whatsapp_label, url: wa },
   C.phone && { k: 'phone', label: 'Phone', value: C.phone_label, url: `tel:${C.phone}` },
   C.email && { k: 'mail', label: 'Email', value: C.email, url: `mailto:${C.email}` },
+  C.lextcode && { k: 'open', label: 'LextCode, my team', value: C.lextcode.replace(/^https:\/\//, ''), url: C.lextcode },
   ...SOCIAL.filter(([k]) => C[k]).map(([k, label]) => ({ k, label, value: (C[k].replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')), url: SOCIAL_URL[k] ? SOCIAL_URL[k](C[k]) : C[k] }))
 ].filter(Boolean);
 const sameAs = contacts.filter(c => /^https:/.test(c.url) && c.k !== 'whatsapp').map(c => c.url);
@@ -240,7 +241,7 @@ const download = page({
     <div>
       <h3>Installing</h3>
       <ol class="steps">
-        <li>Open the downloaded <b>FreemanApps-setup-x64.exe</b> and follow the steps. It installs for you alone, so Windows does not ask for an administrator.</li>
+        <li>Open the downloaded <b>LextCodeApps-setup-x64.exe</b> and follow the steps. It installs for you alone, so Windows does not ask for an administrator.</li>
         <li>If Windows says <b>Windows protected your PC</b>, choose <b>More info</b>, then <b>Run anyway</b>. It says this for apps from a new developer without a paid certificate.</li>
         <li>Open <b>${h(L.name)}</b> from the Start menu and press <b>Install</b> on each app you want. Tick or untick <b>Also put a desktop icon</b> first.</li>
       </ol>
@@ -281,7 +282,7 @@ writeFileSync(OUT + 'links/index.html', page({
 // ---------- 404 ----------
 writeFileSync(OUT + '404.html', page({ path: '/404.html', title: 'Page not found', description: 'This page does not exist on Felix Freeman Asante\'s website. Go to the home page for his apps, downloads and contact details.', body: `<section class="sec first"><div class="wrap narrow"><h1>This page does not exist</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/download/">Download the apps</a></div></div></section>` }).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'));
 
-// ---------- The catalogue Freeman Apps reads ----------
+// ---------- The catalogue LextCode Apps reads ----------
 writeFileSync(OUT + 'apps.json', JSON.stringify({
   schema: 1, updated: BUILT, owner: P.name, site: SITE.url,
   launcher: { name: L.name, repo: L.repo, latest: `${L.repo}/releases/latest/download/latest.json` },

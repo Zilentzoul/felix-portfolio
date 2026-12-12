@@ -4,23 +4,23 @@
     "name": "Felix Freeman Asante",
     "short": "Felix Asante",
     "initials": "FA",
-    "role": "Computing teacher and software builder",
+    "role": "Founder of LextCode, Computing teacher",
     "place": "Accra, Ghana",
     "headline": "I teach Computing in Accra, and I build the software schools run on.",
     "intro": "Every app here started with a problem in a real school: marking quizzes by hand, a timetable that took a whole holiday, prefect elections counted on paper. I build each one, test it with the people who use it, and keep it running on free plans so any school can start without paying.",
     "photo": "",
-    "available": "Open to ed-tech work, school partnerships and Computing teaching roles."
+    "available": "Need software built? My team, LextCode, takes on web apps, school systems and business tools: lextcode.netlify.app."
   },
   "site": {
     "url": "https://ffasante.netlify.app",
     "mirror": "https://ffasante.pages.dev",
     "title": "Felix Freeman Asante: school software from Accra",
-    "description": "Felix Freeman Asante builds VoxPulse (online school elections) and TimeMaster (school timetables) for Ghanaian schools. Open them, install them on any phone, or get every app on Windows with Freeman Apps.",
+    "description": "Felix Freeman Asante builds VoxPulse (online school elections) and TimeMaster (school timetables) for Ghanaian schools. Open them, install them on any phone, or get every app on Windows with LextCode Apps.",
     "launcher": {
-      "name": "Freeman Apps",
-      "about": "One Windows app that installs, opens, updates and removes every app I build.",
+      "name": "LextCode Apps",
+      "about": "One Windows app that installs, opens, updates and removes every app LextCode builds.",
       "repo": "https://github.com/Zilentzoul/freeman-apps",
-      "download": "https://github.com/Zilentzoul/freeman-apps/releases/latest/download/FreemanApps-setup-x64.exe",
+      "download": "https://github.com/Zilentzoul/freeman-apps/releases/latest/download/LextCodeApps-setup-x64.exe",
       "needs": "Windows 10 or 11, 64-bit. About 2 MB."
     }
   },
@@ -38,7 +38,8 @@
     "x": "",
     "youtube": "",
     "snapchat": "",
-    "telegram": ""
+    "telegram": "",
+    "lextcode": "https://lextcode.netlify.app"
   },
   "apps": [
     {
@@ -105,6 +106,17 @@
     }
   ],
   "work": [
+    {
+      "name": "LextCode",
+      "year": "2026",
+      "summary": "The software team I founded: we take on web apps, school systems, business tools and websites for clients, built and tested with the people who use them.",
+      "tags": [
+        "Team",
+        "Client work"
+      ],
+      "url": "https://lextcode.netlify.app",
+      "note": ""
+    },
     {
       "name": "FKA Quiz and Assessment Platform",
       "year": "",
