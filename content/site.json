@@ -23,7 +23,7 @@
       "about": "One Windows app that installs, opens, updates and removes every app I build.",
       "repo": "https://github.com/Zilentzoul/freeman-apps",
       "download": "https://github.com/Zilentzoul/freeman-apps/releases/latest/download/FreemanApps-setup-x64.exe",
-      "needs": "Windows 10 or 11, 64-bit. About 4 MB."
+      "needs": "Windows 10 or 11, 64-bit. About 2 MB."
     }
   },
 
