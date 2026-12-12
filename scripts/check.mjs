@@ -1,5 +1,5 @@
 // Checks the built site: every page has a title, description and canonical address, every local link and image
-// exists, the catalogue for LextCode Apps is valid, and no page asks for anything from another site.
+// exists, the catalogue for LetxCode Apps is valid, and no page asks for anything from another site.
 import { readFileSync, existsSync, readdirSync, statSync } from 'node:fs';
 const D = new URL('../dist/', import.meta.url).pathname;
 const pages = []; (function walk(d) { for (const f of readdirSync(d)) { const p = d + f; if (statSync(p).isDirectory()) walk(p + '/'); else if (p.endsWith('.html')) pages.push(p); } })(D);

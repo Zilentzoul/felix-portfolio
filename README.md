@@ -8,7 +8,7 @@ I teach Computing at Faith Kids Academy of Excellence in Accra, and I build the 
 |---|---|---|
 | **TimeMaster** | School timetables, built in minutes and on every phone | <https://fka-tmaster.netlify.app> |
 | **VoxPulse** | Online school elections, counted live and never traced | <https://fka-voxpulse.netlify.app> |
-| **Freeman Apps** | Installs, opens, updates and removes all of them on Windows | [Download](https://github.com/Zilentzoul/freeman-apps/releases/latest/download/FreemanApps-setup-x64.exe) |
+| **LetxCode Apps** | Installs, opens, updates and removes all of them on Windows | [Download](https://github.com/Zilentzoul/freeman-apps/releases/latest/download/LetxCodeApps-setup-x64.exe) |
 
 ## This repository
 
@@ -18,4 +18,4 @@ The website itself: one file of content (`content/site.json`), one build script 
 - Check before publishing: `npm run check`.
 - Everything is served from the site itself: fonts, pictures and videos. No trackers, no outside scripts.
 
-`dist/apps.json` is the list of apps that [Freeman Apps](https://github.com/Zilentzoul/freeman-apps) reads.
+`dist/apps.json` is the list of apps that [LetxCode Apps](https://github.com/Zilentzoul/freeman-apps) reads.
