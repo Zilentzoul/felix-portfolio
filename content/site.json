@@ -64,14 +64,7 @@
       "mirror": "https://timemas.pages.dev",
       "about": "https://fka-tmaster.netlify.app/about.html",
       "plans": "https://fka-tmaster.netlify.app/plans.html",
-      "version_url": "https://fka-tmaster.netlify.app/assets/version.json",
-      "extra_links": [
-        {
-          "label": "Control Room (owner)",
-          "url": "https://fka-tmaster-control.netlify.app",
-          "launcher_only": true
-        }
-      ]
+      "version_url": "https://fka-tmaster.netlify.app/assets/version.json"
     },
     {
       "id": "voxpulse",
@@ -95,14 +88,7 @@
       "mirror": "https://fka-voxpulse.pages.dev",
       "about": "https://fka-voxpulse.netlify.app/about.html",
       "plans": "https://fka-voxpulse.netlify.app/about.html",
-      "version_url": "https://fka-voxpulse.netlify.app/assets/version.json",
-      "extra_links": [
-        {
-          "label": "Engine Room (owner)",
-          "url": "https://fka-voxpulse-engine.netlify.app",
-          "launcher_only": true
-        }
-      ]
+      "version_url": "https://fka-voxpulse.netlify.app/assets/version.json"
     }
   ],
   "work": [
