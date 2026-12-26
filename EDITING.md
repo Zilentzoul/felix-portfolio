@@ -38,3 +38,9 @@ It rebuilds the site into `dist/` and checks every page: titles, descriptions, l
 ## Your own domain later
 
 Buy a domain (for example felixasante.com), then add it in Netlify under **Domain management**, and change `site.url` here to the new address so search engines and link previews use it.
+
+## The hand-drawn pictures
+
+They are made when the site is built (`scripts/sketch.mjs`), so there is nothing to upload. To change one, change its name in `content/site.json` (`art` or `icon`). The names: box, brackets, book, board, camera, care, clock, globe, paper, pencil, school, screen, stall, and the wide ones ballots, registers, timetable. A name that doesn't exist stops the build and says so.
+
+The app screens are in `src/assets/img/` as `<app>-laptop.webp` (1240 x 775) and `<app>-phone.webp` (540 x 1108). Replace a file with one of the same name and size to update it.
