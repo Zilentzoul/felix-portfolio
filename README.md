@@ -6,6 +6,7 @@ I teach Computing at Faith Kids Academy of Excellence in Accra, and I build the 
 
 | App | What it does | Open |
 |---|---|---|
+| **Sankofa Schools** | A school's records, lessons and report cards in one place | <https://sankofa-schools.netlify.app> |
 | **TimeMaster** | School timetables, built in minutes and on every phone | <https://fka-tmaster.netlify.app> |
 | **VoxPulse** | Online school elections, counted live and never traced | <https://fka-voxpulse.netlify.app> |
 | **LetxCode Apps** | Installs, opens, updates and removes all of them on Windows | [Download](https://github.com/Zilentzoul/freeman-apps/releases/latest/download/LetxCodeApps-setup-x64.exe) |

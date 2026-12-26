@@ -7,7 +7,7 @@
     "role": "Founder of LetxCode, Computing teacher",
     "place": "Accra, Ghana",
     "headline": "I teach Computing in Accra, and I build the software schools run on.",
-    "intro": "Every app here started with a problem in a real school: marking quizzes by hand, a timetable that took a whole holiday, prefect elections counted on paper. I build each one, test it with the people who use it, and keep it running on free plans so any school can start without paying.",
+    "intro": "Every app here started with a problem in a real school: marking quizzes by hand, a timetable that took a whole holiday, registers and report cards on paper, prefect elections counted all afternoon. I build each one, test it with the people who use it, and keep it running on free plans so any school can start without paying.",
     "photo": "",
     "available": "Need software built? My team, LetxCode, takes on web apps, school systems and business tools: letxcode.netlify.app."
   },
@@ -15,7 +15,7 @@
     "url": "https://ffasante.netlify.app",
     "mirror": "https://ffasante.pages.dev",
     "title": "Felix Freeman Asante: school software from Accra",
-    "description": "Felix Freeman Asante builds VoxPulse (online school elections) and TimeMaster (school timetables) for Ghanaian schools. Open them, install them on any phone, or get every app on Windows with LetxCode Apps.",
+    "description": "Felix Freeman Asante builds Sankofa Schools (records, lessons and report cards), TimeMaster (school timetables) and VoxPulse (school elections) for Ghanaian schools. Open them, install them on any phone, or get them on Windows with LetxCode Apps.",
     "launcher": {
       "name": "LetxCode Apps",
       "about": "One Windows app that installs, opens, updates and removes every app LetxCode builds.",
@@ -43,6 +43,30 @@
   },
   "apps": [
     {
+      "id": "sankofa",
+      "name": "Sankofa Schools",
+      "tagline": "One place for a school's records, lessons and report cards.",
+      "summary": "Teachers mark the register, set quizzes and enter marks; the report cards add themselves up. Learners open their lessons, notes, quizzes and games, and parents follow attendance and results, each on their own page.",
+      "points": [
+        "Free for up to 60 learners",
+        "Registers, marks and report cards",
+        "Quizzes, notes and games for learners",
+        "Messages between school and home"
+      ],
+      "colour": "#3346c4",
+      "icon": "assets/img/sankofa-icon.png",
+      "shots": [
+        "assets/img/sankofa-phone.webp",
+        "assets/img/sankofa-laptop.webp"
+      ],
+      "video": "",
+      "open": "https://sankofa-schools.netlify.app",
+      "mirror": "https://sankofa-schools.pages.dev",
+      "about": "https://sankofa-schools.netlify.app/#/about",
+      "plans": "https://sankofa-schools.netlify.app/#/plans",
+      "version_url": "https://sankofa-schools.netlify.app/assets/version.json"
+    },
+    {
       "id": "timemaster",
       "name": "TimeMaster",
       "tagline": "School timetables, built in minutes and on every phone.",
@@ -56,8 +80,8 @@
       "colour": "#3b4fd8",
       "icon": "assets/img/timemaster-icon.png",
       "shots": [
-        "assets/img/timemaster-teacher.webp",
-        "assets/img/timemaster-engine.webp"
+        "assets/img/timemaster-phone.webp",
+        "assets/img/timemaster-laptop.webp"
       ],
       "video": "assets/video/timemaster.mp4",
       "open": "https://fka-tmaster.netlify.app",
@@ -80,8 +104,8 @@
       "colour": "#0f766e",
       "icon": "assets/img/voxpulse-icon.png",
       "shots": [
-        "assets/img/voxpulse-home.webp",
-        "assets/img/voxpulse-lab.webp"
+        "assets/img/voxpulse-phone.webp",
+        "assets/img/voxpulse-laptop.webp"
       ],
       "video": "assets/video/voxpulse.mp4",
       "open": "https://fka-voxpulse.netlify.app",
@@ -96,12 +120,24 @@
       "name": "LetxCode",
       "year": "2026",
       "summary": "The software team I founded: we take on web apps, school systems, business tools and websites for clients, built and tested with the people who use them.",
-      "tags": [
-        "Team",
-        "Client work"
-      ],
+      "tags": [],
       "url": "https://letxcode.netlify.app",
-      "note": ""
+      "note": "",
+      "art": "brackets"
+    },
+    {
+      "name": "Sankofa Schools",
+      "year": "2026",
+      "summary": "A school's records in one place, for many schools at once: registers, results and report cards, timetables, lesson notes, quizzes, games and class chat, with a page of its own for each teacher, learner and parent.",
+      "tags": [
+        "Supabase",
+        "Postgres",
+        "Paystack",
+        "Netlify and Cloudflare"
+      ],
+      "url": "https://sankofa-schools.netlify.app",
+      "note": "",
+      "art": "school"
     },
     {
       "name": "FKA Quiz and Assessment Platform",
@@ -113,7 +149,8 @@
         "Netlify"
       ],
       "url": "",
-      "note": "Private to the school"
+      "note": "Private to the school",
+      "art": "paper"
     },
     {
       "name": "VoxPulse",
@@ -126,7 +163,8 @@
         "Netlify + Cloudflare"
       ],
       "url": "https://fka-voxpulse.netlify.app/about.html",
-      "note": ""
+      "note": "",
+      "art": "box"
     },
     {
       "name": "TimeMaster",
@@ -138,7 +176,8 @@
         "PWA"
       ],
       "url": "https://fka-tmaster.netlify.app/about.html",
-      "note": ""
+      "note": "",
+      "art": "clock"
     },
     {
       "name": "LoveToRead",
@@ -150,13 +189,14 @@
         "Netlify Forms"
       ],
       "url": "https://lovetoread.netlify.app",
-      "note": ""
+      "note": "",
+      "art": "book"
     }
   ],
   "about": {
     "story": [
       "I have taught at Faith Kids Academy of Excellence in Taifa, Accra, since 2022: Computing and Mathematics, and Basic 5 as class teacher.",
-      "I started building because of a stack of quiz papers. The tool that marked them became a platform for the whole school, and the same habit produced TimeMaster and VoxPulse: find the slow, error-prone job, build the tool, test it with the people who do the job, and keep it running.",
+      "I started building because of a stack of quiz papers. The tool that marked them became a platform for the whole school, and the same habit produced TimeMaster, VoxPulse and Sankofa Schools: find the slow, error-prone job, build the tool, test it with the people who do the job, and keep it running.",
       "I am completing a BSc in Information Technology at the University of Ghana, Accra City Campus. Outside school I am a photographer under the name Freeman's Touch."
     ],
     "skills": [

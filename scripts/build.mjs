@@ -2,6 +2,7 @@
 // node scripts/build.mjs
 import { readFileSync, writeFileSync, mkdirSync, cpSync, rmSync, existsSync } from 'node:fs';
 import { ICON, SOCIAL } from './icons.mjs';
+import { svg, ART } from './sketch.mjs';
 
 const ROOT = new URL('..', import.meta.url).pathname;
 const S = JSON.parse(readFileSync(ROOT + 'content/site.json', 'utf8'));
@@ -28,6 +29,8 @@ const contacts = [
 ].filter(Boolean);
 const sameAs = contacts.filter(c => /^https:/.test(c.url) && c.k !== 'whatsapp').map(c => c.url);
 
+// a hand-drawn picture that seems to be drawn again while you look, then rests (sketch.mjs)
+const sk = (n, cls = '') => { if (!ART[n]) throw new Error(`no drawing called ${n}`); return `<span class="sk sk-${n}${cls && ' ' + cls}" aria-hidden="true">${svg(n, { shake: ART[n][1] > 100 ? 2 : 2.4 })}</span>`; };
 const NAV = [['/#apps', 'Apps'], ['/#work', 'Work'], ['/download/', 'Download'], ['/#about', 'About'], ['/#contact', 'Contact']];
 
 function page({ path, title, description, body, jsonld = [], current = '' }) {
@@ -87,11 +90,11 @@ ${body}
 `;
 }
 
-const shot = (src, alt, cls) => `<img class="${cls}" src="/${h(src)}" alt="${h(alt)}" loading="lazy" decoding="async">`;
+const shot = (src, alt, cls) => `<img class="${cls}" src="/${h(src)}" alt="${h(alt)}" width="${/phone/.test(src) ? 540 : 1240}" height="${/phone/.test(src) ? 1108 : 775}" loading="lazy" decoding="async">`;
 
 function appBlock(a, i) {
   const [phone, wide] = a.shots;
-  return `<article class="app" id="${h(a.id)}" style="--app:${h(a.colour)}">
+  return `<article class="app c-${h(a.id)}" id="${h(a.id)}">
   <div class="app-copy">
     <div class="app-head"><img class="app-icon" src="/${h(a.icon)}" alt="" width="56" height="56"><div><h3>${h(a.name)}</h3><p class="app-tag">${h(a.tagline)}</p></div></div>
     <p>${h(a.summary)}</p>
@@ -104,7 +107,7 @@ function appBlock(a, i) {
     <p class="small muted">Free to start. <a href="${h(a.plans)}" rel="noopener">Plans and prices</a>. Also at <a href="${h(a.mirror)}" rel="noopener">${h(a.mirror.replace('https://', ''))}</a>.</p>
   </div>
   <div class="app-shots">
-    ${shot(wide, wide.includes("lab") ? `Pupils voting with ${a.name} in a computer lab (illustration showing the real screens)` : `${a.name} on a laptop`, "shot-wide")}
+    ${shot(wide, `${a.name} on a laptop`, "shot-wide")}
     ${shot(phone, `${a.name} on a phone`, 'shot-phone')}
     ${a.video ? `<button class="watch" type="button" data-video="/${h(a.video)}" data-poster="/${h(a.video.replace(/\.mp4$/, '.jpg'))}" data-title="${h(a.name)} in under a minute">${ICON.play}<span>Watch ${h(a.name)}</span></button>` : ''}
   </div>
@@ -135,17 +138,14 @@ const home = page({
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <p class="hero-who">${h(P.name)}, ${h(P.place)}</p>
-      <h1>${h(P.headline)}</h1>
+            <h1>${h(P.headline)}</h1>
       <p class="lead">${h(P.intro)}</p>
       <div class="actions">
         <a class="btn" href="#apps">See the apps</a>
         <a class="btn ghost" href="/download/">${ICON.windows}<span>Get ${h(L.name)} for Windows</span></a>
       </div>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      ${S.apps.slice(0, 2).map((a, i) => `<img class="hero-phone p${i}" src="/${h(a.shots[0])}" alt="" decoding="async" ${i ? 'loading="lazy"' : 'fetchpriority="high"'}>`).join('')}
-    </div>
+    <div class="hero-art">${sk('room')}</div>
   </div>
 </section>
 
@@ -175,15 +175,15 @@ const home = page({
   </div>
 </section>
 
-<section class="sec" id="work" aria-labelledby="work-h">
+<section class="sec page" id="work" aria-labelledby="work-h">
   <div class="wrap">
     <h2 id="work-h">Work</h2>
     <p class="sec-lead">What I have built, and where it is used.</p>
     <ol class="work">
-      ${S.work.map(w => `<li class="work-item">
+      ${S.work.map(w => `<li class="work-item">${sk(ART[w.art] ? w.art : "pencil")}<div>
         <div class="work-head"><h3>${w.url ? `<a href="${h(w.url)}" rel="noopener">${h(w.name)}</a>` : h(w.name)}</h3>${w.year ? `<span class="muted">${h(w.year)}</span>` : ''}</div>
         <p>${h(w.summary)}</p>
-        <p class="tags">${w.tags.map(t => `<span>${h(t)}</span>`).join('')}${w.note ? `<span class="note">${h(w.note)}</span>` : ''}</p>
+        ${w.tags.length || w.note ? `<p class="made">${w.note ? `${h(w.note)}. ` : ''}${w.tags.length ? 'Made with ' + h(w.tags.join(', ')) : ''}</p>` : ''}</div>
       </li>`).join('')}
     </ol>
   </div>
@@ -192,13 +192,14 @@ const home = page({
 <section class="sec" id="about" aria-labelledby="about-h">
   <div class="wrap about">
     <div>
+      ${sk('camera')}
       <h2 id="about-h">About me</h2>
       ${S.about.story.map(p => `<p>${h(p)}</p>`).join('')}
       <p><b>${h(P.available)}</b></p>
     </div>
-    <aside class="card">
+    <aside>
       <h3>Skills</h3>
-      <p class="tags">${S.about.skills.map(s => `<span>${h(s)}</span>`).join('')}</p>
+      <ul class="skills">${S.about.skills.map(s => `<li>${h(s)}</li>`).join('')}</ul>
       <h3>Languages</h3>
       <p>${S.about.languages.map(h).join(', ')}</p>
     </aside>
@@ -218,6 +219,8 @@ ${installDialog}
 <script type="application/json" id="apps-data">${JSON.stringify(Object.fromEntries(S.apps.map(a => [a.id, { name: a.name, open: a.open }]))).replace(/</g, '\\u003c')}</script>`
 });
 writeFileSync(OUT + 'index.html', home);
+// each app's colour: a class, because the site's own security rule refuses colours written into the page
+writeFileSync(OUT + 'assets/site.css', readFileSync(ROOT + 'src/assets/site.css', 'utf8') + S.apps.map(a => `.c-${a.id}{--app:${/^#[0-9a-f]{3,8}$/i.test(a.colour) ? a.colour : '#14213d'}}`).join('') + '\n');
 
 // ---------- Download ----------
 const download = page({
@@ -232,7 +235,7 @@ const download = page({
 </section>
 <section class="sec" id="windows" aria-labelledby="win-h">
   <div class="wrap dl">
-    <div class="card dl-card">
+    <div class="dl-card">
       <h2 id="win-h">${ICON.windows} ${h(L.name)} for Windows</h2>
       <p>${h(L.about)}</p>
       <a class="btn big" href="${h(L.download)}">${ICON.download}<span>Download the installer</span></a>
@@ -256,7 +259,7 @@ const download = page({
   <div class="wrap">
     <h2 id="phone-h">On a phone or tablet</h2>
     <div class="grid2">
-      ${S.apps.map(a => `<div class="card mini-app" style="--app:${h(a.colour)}"><img src="/${h(a.icon)}" alt="" width="48" height="48"><div><h3>${h(a.name)}</h3><p class="small">${h(a.tagline)}</p><div class="actions"><a class="btn app-btn small" href="${h(a.open)}" rel="noopener">${ICON.open}<span>Open</span></a><button class="btn ghost small" type="button" data-install="${h(a.id)}">${ICON.phoneApp}<span>How to install</span></button></div></div></div>`).join('')}
+      ${S.apps.map(a => `<div class="mini-app c-${h(a.id)}"><img src="/${h(a.icon)}" alt="" width="48" height="48"><div><h3>${h(a.name)}</h3><p class="small">${h(a.tagline)}</p><div class="actions"><a class="btn app-btn small" href="${h(a.open)}" rel="noopener">${ICON.open}<span>Open</span></a><button class="btn ghost small" type="button" data-install="${h(a.id)}">${ICON.phoneApp}<span>How to install</span></button></div></div></div>`).join('')}
     </div>
   </div>
 </section>
@@ -280,7 +283,7 @@ writeFileSync(OUT + 'links/index.html', page({
 }));
 
 // ---------- 404 ----------
-writeFileSync(OUT + '404.html', page({ path: '/404.html', title: 'Page not found', description: 'This page does not exist on Felix Freeman Asante\'s website. Go to the home page for his apps, downloads and contact details.', body: `<section class="sec first"><div class="wrap narrow"><h1>This page does not exist</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/download/">Download the apps</a></div></div></section>` }).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'));
+writeFileSync(OUT + '404.html', page({ path: '/404.html', title: 'Page not found', description: 'This page does not exist on Felix Freeman Asante\'s website. Go to the home page for his apps, downloads and contact details.', body: `<section class="sec first"><div class="wrap narrow">${sk('pencil', 'lost')}<h1>This page does not exist</h1><p class="lead">The address may be mistyped, or the page has moved.</p><div class="actions"><a class="btn" href="/">Go to the home page</a><a class="btn ghost" href="/download/">Download the apps</a></div></div></section>` }).replace('<link rel="canonical"', '<meta name="robots" content="noindex">\n<link rel="canonical"'));
 
 // ---------- The catalogue LetxCode Apps reads ----------
 writeFileSync(OUT + 'apps.json', JSON.stringify({
