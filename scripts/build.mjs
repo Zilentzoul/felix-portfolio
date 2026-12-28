@@ -295,9 +295,11 @@ writeFileSync(OUT + 'apps.json', JSON.stringify({
 // ---------- Search engines, app install, host headers ----------
 writeFileSync(OUT + 'robots.txt', `User-agent: *\nAllow: /\nSitemap: ${abs('sitemap.xml')}\n`);
 writeFileSync(OUT + 'sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${['/', '/download/', '/links/'].map(u => `  <url><loc>${abs(u)}</loc><lastmod>${BUILT}</lastmod></url>`).join('\n')}\n</urlset>\n`);
+writeFileSync(OUT + 'version.json', JSON.stringify({ app: P.name, version: VERSION }) + '\n');   // the apps hub and the nightly check read it
 writeFileSync(OUT + 'manifest.webmanifest', JSON.stringify({ name: P.name, short_name: P.short, start_url: '/', display: 'standalone', background_color: '#f5f7fb', theme_color: '#14213d', icons: [{ src: '/assets/img/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/assets/img/icon-512.png', sizes: '512x512', type: 'image/png' }] }, null, 2));
 cpSync(ROOT + 'src/favicon.svg', OUT + 'favicon.svg'); cpSync(ROOT + 'src/favicon.ico', OUT + 'favicon.ico');
 writeFileSync(OUT + '_headers', `/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

@@ -17,5 +17,7 @@ const cat = JSON.parse(readFileSync(D + 'apps.json', 'utf8'));
 if (!cat.apps?.length) fail('apps.json: no apps');
 for (const a of cat.apps) for (const k of ['id', 'name', 'open', 'icon', 'ico']) if (!a[k]) fail(`apps.json: ${a.id} has no ${k}`);
 for (const a of cat.apps) if (!existsSync(D + 'assets/img/' + a.id + '.ico')) fail(`apps.json: ${a.id}.ico missing`);
+if (!/Strict-Transport-Security: max-age=31536000/.test(readFileSync(D + '_headers', 'utf8'))) fail('_headers: phones are not told to keep to https');
+if (!existsSync(D + 'version.json')) fail('version.json missing');
 console.log(bad ? `${bad} problem(s)` : `checked ${pages.length} pages and the app catalogue: all good`);
 process.exit(bad ? 1 : 0);
