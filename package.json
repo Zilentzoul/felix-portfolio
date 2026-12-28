@@ -1,6 +1,6 @@
 {
   "name": "felix-portfolio",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "description": "Felix Freeman Asante's website: apps, work, downloads and contact. Built from content/site.json.",
   "type": "module",
